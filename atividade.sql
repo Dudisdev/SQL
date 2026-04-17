@@ -24,3 +24,13 @@ CREATE TABLE IF NOT EXISTS livros (
   preco NUMERIC (10, 2) NOT NULL,
   autor_id INTEGER REFERENCES autores(id) ON DELETE RESTRICT
 ); 
+
+
+-- Abaixo tem comando de alterar a tabela livros, adicionando uma nova coluna paginas.
+ALTER TABLE livros ADD COLUMN paginas INTEGER;
+
+--Neste comando também altera a tabela livros, o drop remove a coluna paginas.
+ALTER TABLE livros DROP COLUMN paginas;
+
+--Aqui também altera a tabela livros, alterando a coluna titulo o declarando tipo caracter.
+ALTER TABLE livros ALTER COLUMN titulo TYPE VARCHAR(200);
