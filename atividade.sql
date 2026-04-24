@@ -34,3 +34,46 @@ ALTER TABLE livros DROP COLUMN paginas;
 
 --Aqui também altera a tabela livros, alterando a coluna titulo o declarando tipo caracter.
 ALTER TABLE livros ALTER COLUMN titulo TYPE VARCHAR(200);
+
+
+
+
+CREATE TABLE IF NOT EXISTS artistas_caju ( --Aqui criamos uma tabela de artista, contendo um id como chave primária e nome
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(100)
+  artista_id INT
+);
+
+CREATE TABLE IF NOT EXISTS albuns_caju ( -- Tabela de albuns, contendo a chave estrangeira da tabela artistas para fazer relação entre elas
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(100),
+  preco DECIMAL(10,2),
+  artista_id INT,
+  FOREIGN KEY (artista_id) REFERENCES artistas_caju(id)
+);
+
+CREATE TABLE IF NOT EXISTS faixas_caju ( -- Tabela de faixas (músicas), contendo duração e chave estrangeira da tabela album para fazer relação entre elas
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(100),
+  duracao INT,
+  album_id INT,
+  FOREIGN KEY (album_id) REFERENCES albuns_caju(id)
+);
+
+INSERT INTO artistas_caju (nome) VALUES -- Inserir nome de artistas
+('Michael Jackson'),
+('Taylor Swift'),
+('BTS'),
+('CHVRCHES'),
+('Nirvana');
+
+INSERT INTO albuns_caju (nome, preco, artista_id) VALUES -- Inserir nome do album e preço
+('Bad', 200, 1),
+('Thriller', 250, 1),
+('1989', 300, 2),
+('Red', 280, 2);
+
+INSERT INTO faixas_caju (nome, duracao, album_id) VALUES -- Inserir nome da música e preço
+('Bad', 210, 1),
+('Smooth Criminal', 250, 1),
+('Style', 230, 3);
