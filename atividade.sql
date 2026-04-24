@@ -36,6 +36,27 @@ ALTER TABLE livros DROP COLUMN paginas;
 ALTER TABLE livros ALTER COLUMN titulo TYPE VARCHAR(200);
 
 
+CREATE TABLE consultas ( --Este é o jeito errado que a tabela está criada
+  id INTEGER,
+  paciente VARCHAR(100),
+  medico VARCHAR(100),
+  data_consulta TIMESTAMP,
+  valor REAL,
+  status VARCHAR (50)
+);
+
+
+CREATE TABLE consultas ( -- Tabela corrigida, contendo chave estrangeira, paciente e médico tendo id, data_consulta contendo datetime, valor tendo tipo decimal e status tendo checagem de agenda e realizada
+  id INTEGER PRIMARY KEY,
+  paciente_id INTEGER(100),
+  medico_id INTEGER(100),
+  data_consulta DATETIME,
+  valor DECIMAL (10, 2),
+  status VARCHAR (50) CHECK (STATUS IN 'agenda', 'realizada')
+
+  FOREIGN KEY (paciente_id)
+  FOREIGN KEY (medico_id)
+);
 
 
 CREATE TABLE IF NOT EXISTS artistas_caju ( --Aqui criamos uma tabela de artista, contendo um id como chave primária e nome
