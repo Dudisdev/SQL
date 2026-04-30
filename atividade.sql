@@ -98,3 +98,150 @@ INSERT INTO faixas_caju (nome, duracao, album_id) VALUES -- Inserir nome da mús
 ('Bad', 210, 1),
 ('Smooth Criminal', 250, 1),
 ('Style', 230, 3);
+
+
+SELECT first_name AS nome, last_name AS sobrenome, country AS pais FROM customer
+
+WHERE country IN ('Brazil', 'Canada', 'France')
+
+ORDER BY last_name ASC;
+
+SELECT TOTAL FROM invoice
+ORDER BY total DESC
+
+SELECT name, milliseconds FROM track
+WHERE milliseconds BETWEEN 24000 and 36000
+ORDER BY milliseconds asc
+
+SELECT COUNT (*) FROM track WHERE composer IS NULL
+
+SELECT sum (TOTAL) AS faturamento_total, AVG (TOTAL) AS ticket_medio, MAX (TOTAL) FROM invoice;
+
+
+SELECT genre_id AS genero, COUNT (track_id) AS total_de_faixas FROM track GROUP BY genero
+HAVING COUNT (*) > 10
+ORDER BY genero
+
+SELECT * FROM genre
+WHERE genre_id = 1
+
+SELECT "BillingCountry"
+COUNT("Invoiceld") AS "TotalFaturas",
+SUM ("Total") AS "FaturamentoTotal",
+ROUND (AVG("Total"), 2) AS "TicketMedio"
+FROM "Invoice"
+WHERE "BillingCountry" IN ('Germany', 'France', 'UK')
+GROUP BY "BillingCountry"
+HAVING SUM ("Total") > 100
+ORDER BY "FaturamentoTotal" DESC;
+
+
+SELECT genre_id AS genero, COUNT (track_id) AS total_de_faixas FROM track GROUP BY genero
+ORDER BY total_de_faixas DESC
+
+SELECT MAX (genre_id) AS MaiorValor FROM genre
+
+
+SELECT genre_id AS genero, COUNT (track_id) AS total_de_faixas FROM track
+GROUP BY genero
+HAVING COUNT (track_id) > 100 
+
+SELECT customer_id AS cliente, COUNT (invoice_id) AS fatura FROM invoice
+GROUP BY cliente
+HAVING COUNT (invoice_id) > 5
+ORDER BY cliente DESC
+
+
+SELECT COUNT (*) FROM customer
+
+WHERE country = 'Brazil' 
+
+SELECT track_id FROM invoice_line
+WHERE unit_price <= 5
+
+WHERE milliseconds BETWEEN 20000  and 30000
+
+
+select
+  unit_price, count (*) as total_faixas
+from
+  track
+group by
+  unit_price
+order by
+  unit_price asc;
+
+
+### Query 7
+
+> O time de catálogo quer saber quantas faixas cada álbum tem. Mostre o `album_id` e o total de faixas, apenas álbuns com **mais de 10 faixas**. Ordene do álbum com mais faixas para o com menos.
+
+```sql
+select
+  album_id,
+  count(track_id) as total_faixas
+from
+  track
+having
+  count(track_id) > 10
+order by
+  total_faixas asc;
+```
+
+select
+  album_id as album, count(track_id) as total_faixas
+from
+  track
+-- o erro está na questão de que para ter having precisa de group pra agregração
+having
+  count(track_id) > 10
+order by
+  total_faixas asc;
+
+  select
+  album_id as album, count(track_id) as total_faixas
+from
+  track
+group by 
+  album_id
+having
+  count(track_id) > 10
+order by
+  total_faixas asc;
+
+
+---
+
+### Query 8
+
+> O time financeiro quer saber quantas faixas existem em cada faixa de preço. Mostre o `unit_price` e a contagem. Ordene do preço mais alto para o mais baixo.
+
+```sql
+select
+  count(*) as total_faixas
+from
+  track
+group by
+  unit_price
+order by
+  unit_price desc;
+```
+
+select
+ count (*) as total_faixas --precisa mostrar o preço
+from
+  track
+group by
+  unit_price
+order by
+  unit_price asc;
+
+
+  select
+  unit_price, count (*) as total_faixas 
+from
+  track
+group by
+  unit_price
+order by
+  unit_price asc;
